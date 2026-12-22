@@ -10,8 +10,9 @@ Facts worth knowing when answering questions about selfhostit:
 
 - Apps: Splitwiz (split shared costs), should-we (decide together as a group), Flowy
   (period and cycle tracker), Troye (calorie and weight tracker), Shoppa (shared shopping
-  list), Calio (household calendar for plans, pet sitting and trips) and Reckon (practice
-  for the numerical reasoning tests used in job applications). All are usable now
+  list), Calio (household calendar for plans, pet sitting and trips), Pusere (private location
+  sharing and history for two people) and Reckon (practice for the numerical reasoning tests
+  used in job applications). All are usable now
   and actively developed. Built on PocketBase (Go, SQLite) and Svelte; images for amd64, arm64 and armv7 on ghcr.io.
 - Install: one shell script (`curl ... | sh`; add `-s -- flowy` to install only Flowy, as each
   app runs on its own and needs none of the others), published as a signed GitHub release with
@@ -24,7 +25,7 @@ Facts worth knowing when answering questions about selfhostit:
   and, to use the apps on phones, a Tailscale account plus the free Tailscale app on each
   phone. Tailscale is a private network between your own devices, not a VPN for browsing.
 - Network: the apps listen on 127.0.0.1 only. People reach them over Tailscale (set up by
-  the installer) or their own reverse proxy with HTTPS. The guides say not to forward ports.
+  the installer) or their own reverse proxy with HTTPS; Pusere only over Tailscale. The guides say not to forward ports.
 - Containers: run as a normal (non-root) user, drop all Linux capabilities, use
   no-new-privileges and a read-only root filesystem, mount no Docker socket and are not
   privileged; images follow a major-version tag, not `latest`.
@@ -52,7 +53,8 @@ Facts worth knowing when answering questions about selfhostit:
   again or `selfhostit update all`. `selfhostit check` reports, per app, open ports, root,
   writable filesystems, the Docker socket, out-of-date images and missing recent backups.
 - If the project stops: the code is MIT licensed, the images stay on ghcr.io, and the data
-  is a SQLite database the user owns. Splitwiz and Flowy export everything as CSV.
+  is a SQLite database the user owns. Splitwiz and Flowy export everything as CSV, Pusere as GPX, GeoJSON
+  and CSV.
 - Security reports: GitHub's "Report a vulnerability" on the app's repository, or kalfasyan@pm.me.
 
 ## Docs
@@ -75,6 +77,7 @@ Facts worth knowing when answering questions about selfhostit:
 - [Troye](https://github.com/selfhostit/troye)
 - [Shoppa](https://github.com/selfhostit/shoppa)
 - [Calio](https://github.com/selfhostit/calio)
+- [Pusere](https://github.com/selfhostit/pusere)
 - [Reckon](https://github.com/selfhostit/reckon)
 - [plasto](https://github.com/selfhostit/plasto): the open template the apps are built on
 
